@@ -25,7 +25,6 @@ void dfs(int step){
 
 int main(){
     cin>>n;
-    use.resize(n+1,false);
     arr.resize(n+1);
     dfs(1);
     return 0;

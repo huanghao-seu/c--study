@@ -1,34 +1,26 @@
 #include<iostream>
 #include<vector>
 #include<algorithm>
+#include <cstring> // 用于 memset memset 只适合把数组初始化为 0 或 -1
 using namespace std;
-
+int memo[25][25][25];
 int w(int a,int b,int c){
     if(a<=0||b<=0||c<=0)return 1;
     if(a>20||b>20||c>20)return w(20,20,20);
-    if(a<b&&b<c)return w(a,b,c-1)+w(a,b-1,c-1)-w(a,b-1,c);
-    return  w(a-1,b,c)+w(a-1,b-1,c)+w(a-1,b,c-1)-w(a-1,b-1,c-1);
+    if(memo[a][b][c]!=-1)return memo[a][b][c];
+    if(a<b&&b<c)memo[a][b][c]=w(a,b,c-1)+w(a,b-1,c-1)-w(a,b-1,c);
+    else  memo[a][b][c]=w(a-1,b,c)+w(a-1,b-1,c)+w(a-1,b,c-1)-w(a-1,b-1,c-1);
+    return memo[a][b][c];
 }
 
 int main(){
-    vector<vector<int>>sat;
-    bool a=true;
-    while(a){
-        vector<int>tem(3);
-        for(int i=0;i<3;i++){
-            int tm;
-            cin>>tm;
-            tem[i]=tm;
+    memset(memo, -1, sizeof(memo));
+    long long x, y, z;
+    while (cin >> x >> y >> z) {
+        if (x == -1 && y == -1 && z == -1) {
+            break;
         }
-        if (tem != vector<int>{-1, -1, -1}) {
-            sat.push_back(tem);
-           continue;
-        }
-        a=false;
-    }
-    for(size_t i=0;i<sat.size();i++){
-        int con=w(sat[i][0],sat[i][1],sat[i][2]);
-        cout<<"w("<<sat[i][0]<<","<<sat[i][1]<<","<<sat[i][2]<<") = "<<con<<endl;
+        cout << "w(" << x << ", " << y << ", " << z << ") = " << w(x, y, z) << endl;
     }
     return 0;
 }
