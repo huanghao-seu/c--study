@@ -1,6 +1,7 @@
 #include<iostream>
 #include<algorithm>
 #include<vector>
+#include<iomanip>
 using namespace std;
 struct node{
     int id;
@@ -20,8 +21,12 @@ int main(){
         a[i].id=i+1;
     }
     sort(a.begin(),a.end(),cmp);
+    double sum=0,ren=n-1;
     for(auto i:a){
-        cout<<i.id<<"  ";
-        
+        cout<<i.id<<" ";
+        sum+=ren*i.water;
+        ren--;
     }
+    cout<<endl;
+    cout<<fixed<<setprecision(2)<<sum/n;
 }
